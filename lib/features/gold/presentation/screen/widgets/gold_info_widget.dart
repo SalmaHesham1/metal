@@ -26,7 +26,7 @@ class GoldInfoWidget extends StatelessWidget {
                   path: AppImages.goldImage,
                   width: context.screenWidth * 0.6,
                   height: context.screenWidth * 0.3,
-                  fit: BoxFit.cover,
+                  fit: BoxFit.contain,
                 ),
               ),
               SizedBox(height: 10.h),

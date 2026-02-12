@@ -29,7 +29,9 @@ class HomeScreen extends StatelessWidget {
             ),
             SizedBox(height: 15.h),
             CustomElevatedButtonWidget(
-              onPressed: () {},
+              onPressed: () {
+                context.pushNamed(Routes.silver);
+              },
               width: context.screenWidth * 0.6,
               text: AppStrings.silver,
               backGroundColor: AppColors.silverLight,
