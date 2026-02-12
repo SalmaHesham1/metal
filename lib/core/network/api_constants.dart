@@ -8,7 +8,9 @@ class ApiConstants {
   static const String DEFAULT_LANGUAGE = "en";
   static const String TOKEN = "token";
 
-  static const String BASE_URL = "base_url";
+  //url
+  static const String BASE_URL = "https://api.gold-api.com/price/";
+  static const String goldURL = "XAU";
 
   static const String success = "success";
   static const String badRequestError = "bad request. try again later";

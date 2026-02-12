@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:metal/core/utils/responsive.dart';
 
 abstract class StyleHelper {
   //regular
-  // static TextStyle textStyle12Regular(
-  //   BuildContext context, {
-  //   required Color color,
-  // }) {
-  //   return TextStyle(
-  //       fontSize: getResponsiveFontSize(context, fontSize: 12),
-  //       fontWeight: FontWeight.w400,
-  //       color: color,
-  //       overflow: TextOverflow.ellipsis);
-  // }
+  static TextStyle textStyle20Bold(
+    BuildContext context, {
+    required Color color,
+  }) {
+    return TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: 20.sp,
+      color: color,
+      overflow: TextOverflow.ellipsis,
+    );
+  }
 }
 
 double getResponsiveFontSize(BuildContext context, {required double fontSize}) {

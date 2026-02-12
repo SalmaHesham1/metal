@@ -21,10 +21,12 @@ class DioFactory {
       ApiConstants.CONTENT_TYPE: ApiConstants.APPLICATION_JSON,
       ApiConstants.ACCEPT: ApiConstants.APPLICATION_JSON,
       ApiConstants.DEFAULT_LANGUAGE: "en",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) FlutterApp/1.0",
     };
 
     dio.options = BaseOptions(
       baseUrl: ApiConstants.BASE_URL,
+      receiveDataWhenStatusError: true,
       headers: headers,
       receiveTimeout: const Duration(seconds: 60),
       sendTimeout: const Duration(seconds: 30),
@@ -36,27 +38,31 @@ class DioFactory {
 
   /// Adds interceptors to the Dio instance for dynamically adding the token.
   void _setInterceptors(Dio dio) {
-    dio.interceptors.add(InterceptorsWrapper(
-      onRequest: (options, handler) async {
-        // Dynamically add the Authorization token to headers
-        return handler.next(options); // Continue with the request
-      },
-      onResponse: (response, handler) {
-        return handler.next(response); // Continue with the response
-      },
-      onError: (DioError error, handler) {
-        return handler.next(error); // Handle the error
-      },
-    ));
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) async {
+          // Dynamically add the Authorization token to headers
+          return handler.next(options); // Continue with the request
+        },
+        onResponse: (response, handler) {
+          return handler.next(response); // Continue with the response
+        },
+        onError: (DioException error, handler) {
+          return handler.next(error); // Handle the error
+        },
+      ),
+    );
 
     if (!kReleaseMode) {
-      dio.interceptors.add(PrettyDioLogger(
-        requestHeader: true,
-        requestBody: true,
-        responseHeader: true,
-        responseBody: true,
-        compact: true,
-      ));
+      dio.interceptors.add(
+        PrettyDioLogger(
+          requestHeader: true,
+          requestBody: true,
+          responseHeader: true,
+          responseBody: true,
+          compact: true,
+        ),
+      );
     }
   }
 }
