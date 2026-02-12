@@ -12,4 +12,5 @@ ThemeData darkTheme = ThemeData(
   ),
   textTheme: textTheme,
   elevatedButtonTheme: elevatedButtonTheme,
+  appBarTheme: AppBarTheme(centerTitle: true, elevation: 0),
 );
