@@ -11,6 +11,7 @@ class ApiConstants {
   //url
   static const String BASE_URL = "https://api.gold-api.com/price/";
   static const String goldURL = "XAU";
+  static const String silverURL = "XAG";
 
   static const String success = "success";
   static const String badRequestError = "bad request. try again later";
